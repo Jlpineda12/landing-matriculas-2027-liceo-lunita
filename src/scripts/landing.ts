@@ -240,3 +240,6 @@ if (promo && typeof promo.showModal === 'function') {
   // Para revisar: ?popup en la URL lo abre de inmediato
   if (new URLSearchParams(location.search).has('popup')) { armed = true; setTimeout(() => open('prueba'), 300); }
 }
+
+// Descuento por pago temprano: desaparece cuando vence el plazo.
+$$('[data-early]').forEach((el) => { if (Date.now() >= Date.parse((el as HTMLElement).dataset.early!)) (el as HTMLElement).hidden = true; });

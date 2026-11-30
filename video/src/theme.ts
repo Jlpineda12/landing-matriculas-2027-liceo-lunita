@@ -57,11 +57,12 @@ export const SCENES = {
   promise: { from: 120, dur: 120 },
   stheami: { from: 240, dur: 120 },
   benefits: { from: 360, dur: 120 },
-  travel: { from: 480, dur: 120 },
-  dates: { from: 600, dur: 120 },
-  cta: { from: 720, dur: 150 },
+  inclusion: { from: 480, dur: 120 },
+  travel: { from: 600, dur: 120 },
+  dates: { from: 720, dur: 120 },
+  cta: { from: 840, dur: 150 },
 } as const;
-export const TOTAL = 870;
+export const TOTAL = 990;
 
 export const STHEAMI = [
   { k: "S", name: "Ciencia", c: theme.colors.sky, d: theme.colors.skyD },
@@ -76,7 +77,6 @@ export const STHEAMI = [
 /** Datos reales (src/data/site.ts del sitio principal). */
 export const DATA = {
   whatsapp: "313 432 0295",
-  phone: "(601) 884 9592",
   destinations: ["Canadá", "Europa", "Londres", "China", "Cuba"],
   stats: [
     { value: 180, suffix: "+", label: "bachilleres graduados" },

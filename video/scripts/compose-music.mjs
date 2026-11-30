@@ -2,10 +2,10 @@
  * Música original para el video "Matrículas 2027 — Liceo Lunita de Chía".
  * Composición propia sintetizada desde cero (sin muestras ni pistas de terceros): libre de derechos.
  *
- * 120 BPM · Do mayor · progresión I–V–vi–IV · 29 s (870 cuadros a 30 fps; 1 compás = 2 s = 60 cuadros).
+ * 120 BPM · Do mayor · progresión I–V–vi–IV · 33 s (990 cuadros a 30 fps; 1 compás = 2 s = 60 cuadros).
  *   compases 0–1  intro: pad + campanitas + subida (Lunita se dibuja)
- *   compases 2–11 groove: bombo, palmas, shaker, bajo y marimba con la melodía
- *   compases 12–13 cierre suave (CTA) · compás 14 acorde final que se apaga
+ *   compases 2–13 groove: bombo, palmas, shaker, bajo y marimba con la melodía
+ *   compases 14–15 cierre suave (CTA) · compás 16 acorde final que se apaga
  * También genera los efectos: whoosh (transiciones), pop (entradas) y chime (destellos).
  *
  * Uso: node scripts/compose-music.mjs  →  public/audio/*.wav
@@ -18,7 +18,7 @@ const BPM = 120;
 const BEAT = 60 / BPM;
 const BAR = BEAT * 4;
 const STEP = BEAT / 4;
-const DUR = 29;
+const DUR = 33;
 const N = Math.round(SR * DUR);
 const OUT = path.resolve('public/audio');
 fs.mkdirSync(OUT, { recursive: true });
@@ -108,7 +108,7 @@ const CH = {
   F: { pad: [57, 60, 65], bass: 41 },
 };
 const PROG = ['C', 'G', 'Am', 'F'];
-const chordAt = (bar) => (bar >= 14 ? 'C' : PROG[bar % 4]);
+const chordAt = (bar) => (bar >= 14 ? ['C', 'G', 'C'][bar - 14] : PROG[bar % 4]);
 
 // Melodía principal (pasos de semicorchea: [paso, nota, duración])
 const PHRASE = [
@@ -122,13 +122,13 @@ const ENDING = [
   [[0, 71], [4, 69], [6, 67], [8, 74]],
 ];
 
-for (let bar = 0; bar < 15; bar++) {
+for (let bar = 0; bar < 17; bar++) {
   const t = bar * BAR;
   const ch = CH[chordAt(bar)];
   const at = (step) => t + step * STEP;
 
   // Pad en todo el tema (más suave en la intro y el cierre)
-  if (bar < 14) pad(t, ch.pad, BAR, bar < 2 ? 2 : bar >= 12 ? 1.1 : 1);
+  if (bar < 16) pad(t, ch.pad, BAR, bar < 2 ? 2 : bar >= 14 ? 1.1 : 1);
 
   if (bar < 2) {
     // Intro: campanitas arpegiadas
@@ -141,21 +141,21 @@ for (let bar = 0; bar < 15; bar++) {
     continue;
   }
 
-  if (bar >= 2 && bar < 12) {
+  if (bar >= 2 && bar < 14) {
     // Batería
     kick(at(0)); kick(at(8)); if (bar % 2) kick(at(11), 0.55);
     clap(at(4)); clap(at(12));
     for (let s = 2; s < 16; s += 4) shaker(at(s), 1);
     for (let s = 1; s < 16; s += 2) shaker(at(s), 0.45, -0.25);
-    if (bar === 9) [12, 13, 14, 15].forEach((s, k) => clap(at(s), 0.4 + 0.15 * k)); // relleno antes de las fechas
-    if (bar === 10 || bar === 11) { clap(at(14), 0.6); clap(at(15), 0.8); } // fiesta (fechas)
+    if (bar === 11) [12, 13, 14, 15].forEach((s, k) => clap(at(s), 0.4 + 0.15 * k)); // relleno antes de las fechas
+    if (bar === 12 || bar === 13) { clap(at(14), 0.6); clap(at(15), 0.8); } // fiesta (fechas)
 
     // Bajo con síncopa
     const r = ch.bass;
     bass(at(0), r); bass(at(3), r, STEP * 2, 0.8); bass(at(6), r + 12, STEP, 0.6); bass(at(8), r); bass(at(11), r + 7, STEP * 2, 0.8); bass(at(14), r + 12, STEP, 0.6);
 
     // Melodía (marimba) con eco de campanita una octava arriba
-    const inPhrase = (bar >= 2 && bar < 6) || (bar >= 8 && bar < 12);
+    const inPhrase = (bar >= 2 && bar < 6) || (bar >= 8 && bar < 14);
     if (inPhrase) {
       for (const [s, m] of PHRASE[(bar - 2) % 4]) { marimba(at(s), m); glock(at(s), m + 12, 0.45); }
     } else {
@@ -165,16 +165,16 @@ for (let bar = 0; bar < 15; bar++) {
     }
   }
 
-  if (bar >= 12 && bar < 14) {
+  if (bar >= 14 && bar < 16) {
     // Cierre: bombo suave en 1 y 3, melodía que resuelve
     kick(at(0), 0.7); kick(at(8), 0.5);
     clap(at(12), 0.5);
     for (let s = 2; s < 16; s += 4) shaker(at(s), 0.7);
     bass(at(0), ch.bass, STEP * 6); bass(at(8), ch.bass, STEP * 6, 0.8);
-    for (const [s, m] of ENDING[bar - 12]) { marimba(at(s), m); glock(at(s), m + 12, 0.5); }
+    for (const [s, m] of ENDING[bar - 14]) { marimba(at(s), m); glock(at(s), m + 12, 0.5); }
   }
 
-  if (bar === 14) {
+  if (bar === 16) {
     // Acorde final que se apaga
     kick(t, 0.8);
     bass(t, 36, 0.8);

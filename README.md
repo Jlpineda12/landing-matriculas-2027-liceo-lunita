@@ -5,7 +5,7 @@ del sitio institucional y la mascota **Lunita** como protagonista (SVG + CSS, si
 
 - **Publicada en:** https://jlpineda12.github.io/landing-matriculas-2027-liceo-lunita/ (prototipo con `noindex`)
 - **Conversión:** WhatsApp con mensaje prellenado, llamada, "Ir a matrícula en SIGA" y formulario corto que abre WhatsApp (no guarda datos).
-- **Video:** motion graphics de 29 s con Lunita (Remotion) y música original sintetizada (libre de derechos).
+- **Video:** motion graphics de 33 s con Lunita (Remotion) y música original sintetizada (libre de derechos).
 
 ## Estructura
 
@@ -49,5 +49,5 @@ npx remotion render src/index.ts Vertical  out/lunita-matriculas-2027-9x16.mp4 -
 
 ## Datos
 
-Costos, contactos, cifras y requisitos vienen del sitio institucional. Los costos son **referencia 2026**; los de 2027
-se confirman en la matrícula. Pendiente: la dirección exacta de la sede. No publique cifras ni testimonios sin confirmar.
+Costos **2027**, pasos y documentos vienen de SIGA (https://siga.liceolunita.edu.co/inicio/matricula/); contactos y cifras,
+del sitio institucional. Pendiente: la dirección exacta de la sede. No publique cifras ni testimonios sin confirmar.

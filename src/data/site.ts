@@ -9,8 +9,6 @@ export const SITE = {
   foundingYears: 25,
   phone: '+573134320295',
   phoneDisplay: '313 432 0295',
-  landline: '+576018849592',
-  landlineDisplay: '(601) 884 9592',
   whatsapp: '573134320295',
   email: 'liceoinfantillunita@hotmail.com',
   city: 'Chía, Cundinamarca',
@@ -40,23 +38,23 @@ export const PRESS = [
 export const waLink = (text = 'Hola, quiero información sobre las Matrículas 2027 en el Liceo Lunita de Chía.') =>
   `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
 
-/** Costos publicados por el colegio para 2026 (referencia: los de 2027 se confirman en la matrícula). */
+/** Costos 2027 publicados en SIGA (https://siga.liceolunita.edu.co/inicio/matricula/, consultado el 30-11-2026). */
 export const COSTS = {
-  year: 2026,
-  form: 110000,
-  enrollment: [
-    { level: 'Preescolar', value: 674000 },
-    { level: 'Primaria', value: 714000 },
-    { level: 'Bachillerato', value: 756000 },
+  year: 2027,
+  formNew: 125000,
+  formOld: 100000,
+  /** Último momento del 5 % en la matrícula: "pagando antes del 17 de diciembre de 2026". */
+  earlyUntil: '2026-12-17T00:00:00-05:00',
+  earlyLabel: 'antes del 17 de diciembre',
+  levels: [
+    { name: 'Prejardín a Transición', theme: 'orange', enroll: 745000, early: 707750, tuition: 440000, year: 3960000 },
+    { name: 'Primero a Cuarto', theme: 'green', enroll: 790000, early: 750500, tuition: 475000, year: 4275000 },
+    { name: 'Quinto a Noveno', theme: 'sky', enroll: 830000, early: 788500, tuition: 505000, year: 4545000 },
+    { name: 'Décimo a Undécimo', theme: 'purple', enroll: 830000, early: 788500, tuition: 550000, year: 4950000 },
   ],
-  tuition: [
-    { level: 'Preescolar', grades: 'Jardín y Transición', value: 400000 },
-    { level: 'Primaria', grades: '1.°, 2.°, 3.° y 4.°', value: 430000 },
-    { level: 'Grados 5.° a 9.°', grades: '5.°, 6.°, 7.°, 8.° y 9.°', value: 460000 },
-    { level: 'Grados 10.° y 11.°', grades: 'Décimo y undécimo', value: 500000 },
-  ],
-  other: 1760000,
-  pending: 'grados, pruebas ICFES y PREICFES',
+  otherCash: 1746000,
+  otherInstallments: 2000000,
+  otherItems: 'Cuadernos, piscina (una vez al mes), salidas pedagógicas, materiales de clase, agenda y carné.',
 };
 export const cop = (n: number) => `$${n.toLocaleString('es-CO')}`;
 
@@ -79,13 +77,13 @@ export const STHEAMI = [
 ];
 
 export const LEVELS = [
-  { id: 'preescolar', theme: 'orange', name: 'Preescolar', grades: 'Jardín y Transición', text: 'Aprender jugando: exploración, lenguaje, arte y movimiento en un ambiente lúdico y seguro.', photo: 'preescolar' },
+  { id: 'preescolar', theme: 'orange', name: 'Preescolar', grades: 'Prejardín, Jardín y Transición', text: 'Aprender jugando: exploración, lenguaje, arte y movimiento en un ambiente lúdico y seguro.', photo: 'preescolar' },
   { id: 'primaria', theme: 'green', name: 'Primaria', grades: 'Primero a Quinto', text: 'Proyectos STHEAMI, lectura, ciencia y música que despiertan la curiosidad y la autonomía.', photo: 'primaria' },
   { id: 'bachillerato', theme: 'sky', name: 'Bachillerato', grades: 'Sexto a Once', text: 'Rigor académico, PREICFES, tecnología e intercambios internacionales, con convenio de bachillerato internacional.', photo: 'bachillerato' },
 ] as const;
 
 /** Grados para el formulario. */
-export const GRADES = ['Jardín', 'Transición', 'Primero', 'Segundo', 'Tercero', 'Cuarto', 'Quinto', 'Sexto', 'Séptimo', 'Octavo', 'Noveno', 'Décimo', 'Undécimo'];
+export const GRADES = ['Prejardín', 'Jardín', 'Transición', 'Primero', 'Segundo', 'Tercero', 'Cuarto', 'Quinto', 'Sexto', 'Séptimo', 'Octavo', 'Noveno', 'Décimo', 'Undécimo'];
 
 /** Destinos de los viajes de promoción (confirmados por el colegio). */
 export const TRIPS = [
@@ -96,31 +94,31 @@ export const TRIPS = [
   { name: 'Cuba', color: 'green' },
 ] as const;
 
+/** Pasos y documentos publicados en SIGA para 2027. */
 export const ADMISSION_STEPS = [
-  { title: 'Conócenos', text: 'Escríbenos por WhatsApp o llámanos y agenda una visita a la sede.' },
-  { title: 'Inscríbete en línea', text: 'Diligencia el formulario de matrícula en la plataforma SIGA con los datos del estudiante y del acudiente.' },
-  { title: 'Entrega documentos', text: 'Reúne los requisitos de la lista. Puedes marcarlos aquí mismo mientras los preparas.' },
-  { title: '¡Bienvenido a Lunita!', text: 'Formaliza la matrícula y recibe la información de inicio de clases, uniformes y plataformas.' },
+  { title: 'Crea tu acceso', text: 'En SIGA eliges si eres familia nueva o si tu hijo ya estudia en el colegio.' },
+  { title: 'Paga el formulario', text: 'Por Nequi, Daviplata, Bre-B o en la caja del colegio.' },
+  { title: 'Diligencia la solicitud', text: 'Datos del estudiante, la familia y salud. Puedes guardar y seguir después.' },
+  { title: 'Firma y envía', text: 'Subes los documentos y firmas con el mouse o con el dedo.' },
+  { title: 'Aprobación y pagos', text: 'El colegio revisa, te avisa por correo y pagas la matrícula.' },
 ];
 
 export const ADMISSION_DOCS = [
-  'Registro civil y/o tarjeta de identidad del estudiante',
-  'Cédulas de los padres o acudiente',
-  'Hoja de vida de los padres (sencilla)',
-  'Certificado laboral de los padres',
-  'Último boletín y paz y salvo del colegio anterior',
-  'Retiro del SIMAT',
-  'Copia del observador del estudiante',
-  '2 fotos tamaño documento',
-  'Certificado médico',
-  'Fotocopia del carné de la EPS',
-  'Fotocopia del carné de vacunas',
+  'Registro civil o tarjeta de identidad del estudiante',
+  'Fotografía del estudiante de frente, con fondo claro',
+  'Certificado médico, certificado de EPS y carné de vacunas',
+  'Último boletín escolar (de primero a undécimo)',
+  'Certificado del RUI - SISBÉN (se descarga en ventanillasocial.dnp.gov.co)',
+  'Cédulas del acudiente, de los padres y del responsable económico',
+  'Certificado laboral o de ingresos del responsable económico',
+  'Diagnóstico o historia clínica, solo si requiere apoyo de inclusión',
+  'Si viene de otro colegio: paz y salvo y copia del observador',
 ];
 
 export const FAQ = [
-  { q: '¿Qué niveles ofrece el Liceo Lunita de Chía?', a: 'De Jardín a Bachillerato: Preescolar (Jardín y Transición), Primaria (primero a quinto) y Bachillerato (sexto a once), con el modelo pedagógico STHEAMI.' },
+  { q: '¿Qué niveles ofrece el Liceo Lunita de Chía?', a: 'De Jardín a Bachillerato: Preescolar (Prejardín, Jardín y Transición), Primaria (primero a quinto) y Bachillerato (sexto a once), con el modelo pedagógico STHEAMI.' },
   { q: '¿Cuándo son las matrículas 2027?', a: 'Del 1 al 17 de diciembre de 2026. El proceso se realiza en línea en la plataforma SIGA y atendemos en jornada continua de 8:00 a. m. a 3:00 p. m.' },
-  { q: '¿Cuánto cuestan la matrícula y la pensión?', a: 'En 2026 la matrícula fue de $674.000 en preescolar, $714.000 en primaria y $756.000 en bachillerato; la pensión mensual, de $400.000 a $500.000 según el grado, y el formulario, de $110.000. Los valores de 2027 se confirman al momento de la matrícula.' },
+  { q: '¿Cuánto cuestan la matrícula y la pensión?', a: 'En 2027 la matrícula es de $745.000 (Prejardín a Transición), $790.000 (primero a cuarto) y $830.000 (quinto a undécimo), con 5 % de descuento pagando antes del 17 de diciembre de 2026. La pensión mensual va de $440.000 a $550.000 según el grado (10 meses), con 10 % de descuento al pagar el año completo. El formulario de inscripción cuesta $125.000 para estudiantes nuevos y $100.000 para antiguos.' },
   { q: '¿Cuál es el horario de clases?', a: 'La jornada de clases es de 6:45 a. m. a 3:00 p. m.' },
   { q: '¿Qué es el modelo STHEAMI?', a: 'Es nuestro modelo pedagógico propio: integra Ciencia, Tecnología, Humanidades, Ingeniería, Artes, Matemáticas e Inclusión en proyectos interdisciplinarios, junto con la heutagogía, en la que el estudiante gestiona su propio aprendizaje.' },
   { q: '¿El colegio tiene convenios internacionales?', a: 'Sí. Tenemos convenio de bachillerato internacional con Florida Global University, además de intercambios culturales y viajes pedagógicos. Cada promoción vive su propio viaje de promoción, a destinos como Canadá, Europa, Londres, China y Cuba.' },

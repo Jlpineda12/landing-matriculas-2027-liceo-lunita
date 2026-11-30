@@ -1,0 +1,28 @@
+---
+/** Objeto STHEAMI animado (SVG + CSS). El dibujo vive en src/data/stheami-objects.ts y lo comparte el video. */
+import { OBJECTS, type ObjKind } from '@/data/stheami-objects';
+interface Props { kind: ObjKind }
+const { kind } = Astro.props;
+const html = OBJECTS[kind]((n, x, y) => `class="o-${n}" style="transform-origin:${x}px ${y}px"`);
+---
+
+<svg class="sobj" viewBox="0 0 200 200" aria-hidden="true" set:html={html} />
+
+<style is:global>
+  .sobj g { transform-box: view-box; }
+  @media (prefers-reduced-motion: no-preference) {
+    .o-spin { animation: o-spin 14s linear infinite; }
+    .o-spinr { animation: o-spin 8s linear infinite reverse; }
+    .o-beat { animation: o-beat 1.8s ease-in-out infinite; }
+    .o-blink { animation: o-blink 4s ease-in-out infinite; }
+    .o-glow { animation: o-beat 1.4s ease-in-out infinite; }
+    .o-wag { animation: o-wag 2.6s ease-in-out infinite; }
+    .o-rise1, .o-rise2, .o-rise3 { animation: o-rise 2.4s ease-in-out infinite; }
+    .o-rise2 { animation-delay: -0.8s; } .o-rise3 { animation-delay: -1.6s; }
+  }
+  @keyframes o-spin { to { transform: rotate(360deg); } }
+  @keyframes o-beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+  @keyframes o-blink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+  @keyframes o-wag { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(6deg); } }
+  @keyframes o-rise { 0%, 100% { transform: translateY(5px); } 50% { transform: translateY(-8px); } }
+</style>

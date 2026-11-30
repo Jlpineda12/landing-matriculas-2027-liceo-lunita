@@ -2,6 +2,7 @@
 import React from "react";
 import { AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { theme } from "../theme";
+import { Anim, OBJECTS, ObjKind } from "../../../src/data/stheami-objects";
 
 const C = theme.colors;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -109,7 +110,7 @@ export const IconCalendar: React.FC<{ size: number }> = ({ size }) => (
 );
 
 /** Foto real en tarjeta redondeada, con Ken Burns. */
-export const PhotoCard: React.FC<{ src: string; w: number; h: number; delay: number; rot: number; dur: number; zoomIn?: boolean; children?: React.ReactNode }> = ({ src, w, h, delay, rot, dur, zoomIn = true, children }) => {
+export const PhotoCard: React.FC<{ src: string; w: number; h: number; delay: number; rot: number; dur: number; zoomIn?: boolean; pos?: string; zoom?: number; children?: React.ReactNode }> = ({ src, w, h, delay, rot, dur, zoomIn = true, pos = "50% 50%", zoom = 1, children }) => {
   const frame = useCurrentFrame();
   const p = useSpring(delay, "smooth");
   const kb = interpolate(frame, [delay, dur], zoomIn ? [1, 1.1] : [1.1, 1], { ...clamp, easing: theme.ease.inOut });
@@ -118,7 +119,7 @@ export const PhotoCard: React.FC<{ src: string; w: number; h: number; delay: num
     <div style={{ position: "relative", width: w, height: h, opacity: Math.min(1, p * 1.6), transform: `translateY(${interpolate(p, [0, 1], [90, 0])}px) rotate(${interpolate(p, [0, 1], [rot * 3, rot])}deg) scale(${interpolate(p, [0, 1], [0.85, 1])})` }}>
       <div style={{ position: "absolute", inset: 0, borderRadius: 40, background: C.white, boxShadow: `0 14px 0 rgba(15,23,71,.12)`, padding: 14 }}>
         <div style={{ width: "100%", height: "100%", borderRadius: 28, overflow: "hidden" }}>
-          <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${kb}) translateX(${pan}px)` }} />
+          <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: pos, transformOrigin: pos, transform: `scale(${kb * zoom}) translateX(${pan}px)` }} />
         </div>
       </div>
       {children}
@@ -127,47 +128,27 @@ export const PhotoCard: React.FC<{ src: string; w: number; h: number; delay: num
 };
 
 // ---------------------------------------------------------------- Fondo --
-const star = (cx: number, cy: number, R: number, r: number, n = 5) =>
-  Array.from({ length: n * 2 }, (_, i) => {
-    const a = ((-90 + (i * 180) / n) * Math.PI) / 180, rr = i % 2 ? r : R;
-    return `${i ? "L" : "M"}${(cx + rr * Math.cos(a)).toFixed(1)} ${(cy + rr * Math.sin(a)).toFixed(1)}`;
-  }).join("") + "Z";
-const PATHS: Record<string, string> = {
-  moon: "M126 18A84 84 0 1 0 184 140A68 68 0 0 1 126 18Z",
-  hill: "M22 168 L84 62 Q100 36 116 62 L178 168 Z",
-  star: star(100, 104, 84, 40),
-  sun: star(100, 100, 88, 62, 12),
-  rombo: "M100 12 L188 100 L100 188 L12 100 Z",
+/** Objeto STHEAMI (mismo dibujo que la página), animado por cuadro. */
+export const StheamiObj: React.FC<{ k: ObjKind }> = ({ k }) => {
+  const f = useCurrentFrame();
+  const w = (per: number, off = 0) => Math.sin(((f + off) / per) * Math.PI * 2);
+  const a: Anim = (n, x, y) => {
+    const at = (t: string) => `transform="translate(${x} ${y}) ${t} translate(${-x} ${-y})"`;
+    switch (n) {
+      case "spin": return at(`rotate(${f * 1.1})`);
+      case "spinr": return at(`rotate(${-f * 1.9})`);
+      case "beat": return at(`scale(${1 + 0.05 * w(30)})`);
+      case "glow": return at(`scale(${1 + 0.09 * w(30)})`);
+      case "blink": return at(`scale(1 ${f % 105 > 99 ? 0.12 : 1})`);
+      case "wag": return at(`rotate(${6 * w(60)})`);
+      case "rise1": return at(`translate(0 ${-7 * w(60)})`);
+      case "rise2": return at(`translate(0 ${-7 * w(60, 20)})`);
+      case "rise3": return at(`translate(0 ${-7 * w(60, 40)})`);
+      default: return "";
+    }
+  };
+  return <svg viewBox="0 0 200 200" style={{ width: "100%", height: "100%", overflow: "visible" }} dangerouslySetInnerHTML={{ __html: OBJECTS[k](a) }} />;
 };
-export type ShapeKind = "moon" | "planet" | "hill" | "star" | "rombo" | "sun";
-
-export const FlatShape: React.FC<{ k: ShapeKind; c: string; d: string }> = ({ k, c, d }) => (
-  <svg viewBox="0 0 200 200" style={{ width: "100%", height: "100%", overflow: "visible" }}>
-    {k === "planet" ? (
-      <>
-        <circle cx="100" cy="110" r="62" fill={d} />
-        <circle cx="100" cy="100" r="62" fill={c} />
-        <circle cx="78" cy="80" r="12" fill="#fff" opacity=".35" />
-        <ellipse cx="100" cy="104" rx="96" ry="26" fill="none" stroke={d} strokeWidth="12" transform="rotate(-16 100 104)" />
-      </>
-    ) : k === "rombo" ? (
-      <>
-        <path d={PATHS.rombo} transform="translate(0 10)" fill={d} stroke={d} strokeWidth="16" strokeLinejoin="round" />
-        <path d={PATHS.rombo} fill={c} stroke={c} strokeWidth="16" strokeLinejoin="round" />
-        <path d="M100 58 L142 100 L100 142 L58 100 Z" fill="#fff" opacity=".9" />
-        <path d="M100 84 L116 100 L100 116 L84 100 Z" fill={c} />
-      </>
-    ) : (
-      <>
-        <path d={PATHS[k]} transform="translate(0 10)" fill={d} stroke={d} strokeWidth="14" strokeLinejoin="round" />
-        <path d={PATHS[k]} fill={c} stroke={c} strokeWidth="14" strokeLinejoin="round" />
-        {k === "moon" && <circle cx="66" cy="70" r="10" fill="#fff" opacity=".35" />}
-        {k === "hill" && <path d="M84 62 Q100 36 116 62 L108 76 L100 68 L92 78 Z" fill="#fff" />}
-        {k === "sun" && <circle cx="100" cy="100" r="36" fill="#fff" opacity=".9" />}
-      </>
-    )}
-  </svg>
-);
 
 export const Grain: React.FC = () => {
   const frame = useCurrentFrame();

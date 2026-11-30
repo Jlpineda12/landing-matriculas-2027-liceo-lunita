@@ -6,7 +6,8 @@
 import React from "react";
 import { AbsoluteFill, Audio, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { AccWindow, Lunita } from "./components/Lunita";
-import { Button, Chip, FlatShape, Grain, IconCalendar, IconPhone, IconPlane, IconWhatsapp, Kicker, PhotoCard, Rise, ShapeKind, StickerWord, useExit, useSpring, Vignette, Words } from "./components/ui";
+import { Button, Chip, Grain, IconCalendar, IconPlane, IconWhatsapp, Kicker, PhotoCard, Rise, StheamiObj, StickerWord, useExit, useSpring, Vignette, Words } from "./components/ui";
+import { OBJ_KINDS, ObjKind } from "../../src/data/stheami-objects";
 import { BEAT, DATA, SCENES, STHEAMI, theme, TOTAL } from "./theme";
 
 const C = theme.colors;
@@ -16,39 +17,40 @@ type P = [number, number, number]; // centro x, centro y, tamaño de la caja de 
 // ------------------------------------------------------------ Diseños --
 type Layout = {
   v: boolean;
-  luni: { hook: P; promise: P; stheami: P; benefits: P; dates: P; cta: P };
+  luni: { hook: P; promise: P; stheami: P; benefits: P; inclusion: P; dates: P; cta: P };
   pins: [number, number][]; // puntos del recorrido (pies de Lunita)
   travelSize: number;
-  shapes: { k: ShapeKind; c: string; d: string; x: number; y: number; w: number; r: number }[];
+  shapes: { x: number; y: number; w: number; r: number }[]; // objetos STHEAMI (si hay menos de 7 lugares, rotan por escena)
   orbit: [number, number, number]; // centro y escala de las órbitas
 };
 
 const LANDSCAPE: Layout = {
   v: false,
-  luni: { hook: [960, 330, 540], promise: [470, 560, 680], stheami: [960, 320, 460], benefits: [1730, 870, 320], dates: [480, 560, 640], cta: [470, 560, 620] },
+  luni: { hook: [960, 330, 540], promise: [470, 560, 680], stheami: [960, 320, 460], benefits: [1390, 250, 380], inclusion: [1360, 270, 400], dates: [480, 560, 640], cta: [470, 560, 620] },
   pins: [[230, 830], [520, 670], [810, 830], [1100, 670], [1390, 830], [1680, 670]],
   travelSize: 250,
   shapes: [
-    { k: "moon", c: C.yellow, d: C.yellowD, x: -70, y: 70, w: 270, r: -12 },
-    { k: "planet", c: C.sky, d: C.skyD, x: 1690, y: 40, w: 270, r: 0 },
-    { k: "hill", c: C.green, d: C.greenD, x: -90, y: 560, w: 220, r: 0 },
-    { k: "star", c: C.blue, d: C.blueD, x: 120, y: 860, w: 190, r: 10 },
-    { k: "rombo", c: C.orange, d: C.orangeD, x: 1760, y: 500, w: 150, r: 8 },
-    { k: "sun", c: C.purple, d: C.purpleD, x: 1700, y: 860, w: 240, r: 0 },
+    { x: 30, y: 40, w: 180, r: -8 }, // ciencia
+    { x: 1715, y: 40, w: 180, r: 6 }, // tecnología
+    { x: 24, y: 255, w: 150, r: 6 }, // humanidades
+    { x: 1775, y: 415, w: 122, r: 0 }, // ingeniería
+    { x: 22, y: 905, w: 150, r: -6 }, // artes
+    { x: 1745, y: 900, w: 150, r: 4 }, // matemáticas
+    { x: 24, y: 440, w: 130, r: -6 }, // inclusión
   ],
   orbit: [960, 330, 1],
 };
 
 const VERTICAL: Layout = {
   v: true,
-  luni: { hook: [540, 620, 620], promise: [540, 520, 520], stheami: [540, 500, 470], benefits: [870, 1585, 290], dates: [540, 560, 560], cta: [540, 540, 540] },
+  luni: { hook: [540, 620, 620], promise: [540, 520, 520], stheami: [540, 500, 470], benefits: [540, 1680, 320], inclusion: [540, 1720, 300], dates: [540, 560, 560], cta: [540, 540, 540] },
   pins: [[250, 740], [820, 905], [260, 1070], [820, 1235], [260, 1400], [820, 1565]],
   travelSize: 250,
   shapes: [
-    { k: "moon", c: C.yellow, d: C.yellowD, x: -90, y: 150, w: 260, r: -12 },
-    { k: "planet", c: C.sky, d: C.skyD, x: 860, y: 120, w: 260, r: 0 },
-    { k: "star", c: C.blue, d: C.blueD, x: -60, y: 1640, w: 220, r: 10 },
-    { k: "sun", c: C.purple, d: C.purpleD, x: 860, y: 1660, w: 260, r: 0 },
+    { x: 50, y: 60, w: 190, r: -8 },
+    { x: 840, y: 60, w: 190, r: 6 },
+    { x: 40, y: 1690, w: 190, r: 8 },
+    { x: 850, y: 1690, w: 190, r: -6 },
   ],
   orbit: [540, 620, 0.9],
 };
@@ -69,18 +71,19 @@ const pinTime = (j: number) => TRAVEL_GO + j * PIN_STEP;
 const footToCenter = (x: number, y: number, s: number): P => [x, y - s * 0.41, s];
 
 // ---------------------------------------------------- Coreografía de Lunita --
-const HOPS = [104, 150, 180, 210, 242, 362, 482, ...[1, 2, 3, 4, 5].map((j) => pinTime(j) - 6), 602, 808];
-const HELLOS = [730, 846];
-const PARTY: [number, number][] = [[612, 716]];
+const HOPS = [104, 150, 180, 210, 242, 362, 420, 482, 540, 602, ...[1, 2, 3, 4, 5].map((j) => pinTime(j) - 6), 722, 928];
+const HELLOS = [850, 966];
+const PARTY: [number, number][] = [[732, 836]];
 const ACC: AccWindow[] = [
   { pose: "hola", from: 50, to: 118 },
   { pose: "estudio", from: 132, to: 238 },
   { pose: "stheami", from: 246, to: 358 },
   { pose: "musica", from: 366, to: 478 },
-  { pose: "viaje", from: 486, to: 598 },
-  { pose: "celebra", from: 606, to: 718 },
-  { pose: "contacto", from: 728, to: TOTAL + 20 },
-  { pose: "admisiones", from: 742, to: TOTAL + 20 },
+  { pose: "celebra", from: 486, to: 598 },
+  { pose: "viaje", from: 606, to: 718 },
+  { pose: "celebra", from: 726, to: 838 },
+  { pose: "contacto", from: 848, to: TOTAL + 20 },
+  { pose: "admisiones", from: 862, to: TOTAL + 20 },
 ];
 
 function luniKeys(L: Layout): [number, P, keyof typeof theme.spring][] {
@@ -90,6 +93,7 @@ function luniKeys(L: Layout): [number, P, keyof typeof theme.spring][] {
     [SCENES.promise.from - 6, L.luni.promise, "glide"],
     [SCENES.stheami.from - 6, L.luni.stheami, "glide"],
     [SCENES.benefits.from - 6, L.luni.benefits, "glide"],
+    [SCENES.inclusion.from - 6, L.luni.inclusion, "glide"],
     [SCENES.travel.from - 6, footToCenter(L.pins[0][0], L.pins[0][1], t), "glide"],
     ...[1, 2, 3, 4, 5].map((j) => [pinTime(j) - 8, footToCenter(L.pins[j][0], L.pins[j][1], t), "smooth"] as [number, P, keyof typeof theme.spring]),
     [SCENES.dates.from - 6, L.luni.dates, "glide"],
@@ -130,6 +134,9 @@ const Backdrop: React.FC<{ L: Layout }> = ({ L }) => {
   };
   const [ox, oy, os] = L.orbit;
   const boundaries: number[] = Object.values(SCENES).map((s) => s.from as number).slice(1);
+  const rotates = L.shapes.length < OBJ_KINDS.length;
+  const passed = boundaries.filter((b) => frame >= b).length;
+  const kind = (i: number): ObjKind => OBJ_KINDS[rotates ? (i + passed * 3) % OBJ_KINDS.length : i];
   return (
     <AbsoluteFill style={{ background: C.ivory, overflow: "hidden" }}>
       {wipe(SCENES.dates.from - 4, L.luni.dates, C.yellow)}
@@ -152,10 +159,12 @@ const Backdrop: React.FC<{ L: Layout }> = ({ L }) => {
         const pop = spring({ frame: frame - 12 - i * 4, fps, config: theme.spring.bouncy });
         const kick = boundaries.reduce((acc, b, j) => acc + spring({ frame: frame - b + 2, fps, config: theme.spring.snappy }) * (j % 2 ? -1 : 1) * (i % 2 ? 14 : -14), 0);
         const bump = boundaries.reduce((acc, b) => acc + interpolate(frame - b, [-2, 5, 16], [0, 1, 0], { ...clamp, easing: theme.ease.out }), 0);
+        // En vertical hay 4 lugares: el objeto cambia en cada escena, al ritmo del corte
+        const swap = rotates ? boundaries.reduce((acc, b) => acc * interpolate(frame - b, [-6, 0, 10], [1, 0, 1], { ...clamp, easing: theme.ease.out }), 1) : 1;
         const float = Math.sin((frame + i * 39) / 34) * 12;
         return (
-          <div key={i} style={{ position: "absolute", left: s.x, top: s.y, width: s.w, height: s.w, transform: `translateY(${float}px) rotate(${s.r + kick + Math.sin((frame + i * 20) / 50) * 4}deg) scale(${pop * (1 + bump * 0.07)})` }}>
-            <FlatShape k={s.k} c={s.c} d={s.d} />
+          <div key={i} style={{ position: "absolute", left: s.x, top: s.y, width: s.w, height: s.w, transform: `translateY(${float}px) rotate(${s.r + kick + Math.sin((frame + i * 20) / 50) * 4}deg) scale(${pop * (1 + bump * 0.07) * swap})` }}>
+            <StheamiObj k={kind(i)} />
           </div>
         );
       })}
@@ -285,22 +294,47 @@ const Stheami: React.FC<{ L: Layout }> = ({ L }) => {
   );
 };
 
+const PhotoLabel: React.FC<{ text: string; c: string; d: string; delay: number; size: number }> = (p) => (
+  <div style={{ position: "absolute", left: -24, top: -38 }}><Chip {...p} /></div>
+);
+
 const Benefits: React.FC<{ L: Layout }> = ({ L }) => {
   const v = L.v;
   const dur = SCENES.benefits.dur;
-  const label = (text: string, c: string, d: string, delay: number) => (
-    <div style={{ position: "absolute", left: -24, top: -38 }}><Chip text={text} c={c} d={d} size={v ? 40 : 36} delay={delay} /></div>
-  );
+  const fs = v ? 40 : 36;
   return (
     <Scene dur={dur}>
-      <div style={{ position: "absolute", left: v ? 90 : 170, top: v ? 300 : 150 }}>
-        <PhotoCard src="img/festival-bandas.jpg" w={v ? 900 : 860} h={v ? 560 : 520} delay={4} rot={-3} dur={dur}>
-          {label("Banda marcial y Festival Internacional", C.purple, C.purpleD, 14)}
+      <div style={{ position: "absolute", left: v ? 90 : 230, top: v ? 300 : 150 }}>
+        <PhotoCard src="img/robotica.webp" w={v ? 900 : 800} h={v ? 560 : 500} delay={4} rot={-3} dur={dur}>
+          <PhotoLabel text="Robótica y tecnología" c={C.sky} d={C.skyD} delay={14} size={fs} />
         </PhotoCard>
       </div>
-      <div style={{ position: "absolute", left: v ? 110 : 1010, top: v ? 960 : 400 }}>
-        <PhotoCard src="img/bachillerato.jpg" w={v ? 860 : 700} h={v ? 520 : 460} delay={28} rot={3} dur={dur} zoomIn={false}>
-          {label("Convenio de bachillerato internacional", C.sky, C.skyD, 38)}
+      <div style={{ position: "absolute", left: v ? 90 : 860, top: v ? 960 : 480 }}>
+        <PhotoCard src="img/banda.webp" w={v ? 900 : 820} h={v ? 500 : 460} delay={28} rot={3} dur={dur} zoomIn={false} pos="50% 100%" zoom={v ? 1.15 : 1.15}>
+          <PhotoLabel text="Banda marcial y Festival Internacional" c={C.purple} d={C.purpleD} delay={38} size={fs} />
+        </PhotoCard>
+      </div>
+    </Scene>
+  );
+};
+
+const Inclusion: React.FC<{ L: Layout }> = ({ L }) => {
+  const v = L.v;
+  const dur = SCENES.inclusion.dur;
+  const fs = v ? 40 : 36;
+  return (
+    <Scene dur={dur}>
+      <div style={{ position: "absolute", left: v ? 90 : 230, top: v ? 300 : 150 }}>
+        <PhotoCard src="img/inclusion-1.webp" w={v ? 470 : 430} h={v ? 620 : 560} delay={4} rot={-3} dur={dur} pos="50% 75%">
+          <PhotoLabel text="Inclusión: una escuela para todos" c={C.red} d={C.redD} delay={14} size={fs} />
+        </PhotoCard>
+      </div>
+      <div style={{ position: "absolute", left: v ? 550 : 640, top: v ? 400 : 250 }}>
+        <PhotoCard src="img/inclusion-2.webp" w={v ? 440 : 400} h={v ? 560 : 510} delay={16} rot={3} dur={dur} zoomIn={false} pos="50% 60%" />
+      </div>
+      <div style={{ position: "absolute", left: v ? 90 : 930, top: v ? 1120 : 530 }}>
+        <PhotoCard src="img/prom.webp" w={v ? 900 : 780} h={v ? 420 : 370} delay={40} rot={-2} dur={dur}>
+          <PhotoLabel text="Convenio de bachillerato internacional" c={C.green} d={C.greenD} delay={50} size={fs} />
         </PhotoCard>
       </div>
     </Scene>
@@ -380,7 +414,7 @@ const Cta: React.FC<{ L: Layout }> = ({ L }) => {
         <Words text={"¡Te esperamos\nen Lunita!"} size={v ? 104 : 112} delay={12} per={3} style={{ justifyContent: v ? "center" : "flex-start" }} />
         <div style={{ display: "flex", flexDirection: "column", alignItems: v ? "center" : "flex-start", gap: 34, marginTop: v ? 60 : 54 }}>
           <Button c={C.green} d={C.greenD} fg={C.white} size={fs} delay={30}><IconWhatsapp size={fs * 1.3} /> WhatsApp {DATA.whatsapp}</Button>
-          <Button c={C.white} d="rgba(15,23,71,.16)" fg={C.navy} size={fs * 0.9} delay={38} border={`3px solid ${C.line}`}><IconPhone size={fs * 1.05} /> {DATA.phone}</Button>
+          <Button c={C.white} d="rgba(15,23,71,.16)" fg={C.navy} size={fs * 0.9} delay={38} border={`3px solid ${C.line}`}><IconCalendar size={fs * 1.1} /> Matrícula en línea · SIGA</Button>
         </div>
         <Rise delay={52}><div style={{ marginTop: v ? 54 : 50, fontSize: v ? 36 : 34, fontWeight: 900, color: C.navy }}>Liceo Lunita de Chía</div></Rise>
         <Rise delay={58}><div style={{ fontSize: v ? 32 : 30, fontWeight: 800, color: C.muted }}>De Jardín a Bachillerato · Chía, Cundinamarca</div></Rise>
@@ -422,6 +456,7 @@ export const MatriculasVideo: React.FC = () => {
       <Sequence name="Promesa" from={s.promise.from} durationInFrames={s.promise.dur}><Promise L={L} /></Sequence>
       <Sequence name="STHEAMI" from={s.stheami.from} durationInFrames={s.stheami.dur}><Stheami L={L} /></Sequence>
       <Sequence name="Beneficios" from={s.benefits.from} durationInFrames={s.benefits.dur}><Benefits L={L} /></Sequence>
+      <Sequence name="Inclusión" from={s.inclusion.from} durationInFrames={s.inclusion.dur}><Inclusion L={L} /></Sequence>
       <Sequence name="Viajes" from={s.travel.from} durationInFrames={s.travel.dur}><Travel L={L} /></Sequence>
       <Sequence name="Fechas" from={s.dates.from} durationInFrames={s.dates.dur}><Dates L={L} /></Sequence>
       <Sequence name="Cierre" from={s.cta.from} durationInFrames={s.cta.dur}><Cta L={L} /></Sequence>

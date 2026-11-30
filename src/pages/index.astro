@@ -10,26 +10,42 @@ import Lunita from '@/components/Lunita.astro';
 import Icon from '@/components/Icon.astro';
 import Sticker from '@/components/Sticker.astro';
 import Balance from '@/components/Balance.astro';
+import SObj from '@/components/SObj.astro';
 import Countdown from '@/components/Countdown.astro';
 import PromoModal from '@/components/PromoModal.astro';
 import TravelPhotos from '@/components/TravelPhotos.astro';
 import { SITE, ENROLLMENT, COSTS, cop, STATS, PRESS, STHEAMI, LEVELS, GRADES, TRIPS, ADMISSION_STEPS, ADMISSION_DOCS, FAQ, waLink } from '@/data/site';
 
-import preescolar from '@/assets/preescolar.jpg';
-import primaria from '@/assets/primaria.jpg';
-import bachillerato from '@/assets/bachillerato.jpg';
-import festival from '@/assets/festival-bandas.webp';
-import convenio from '@/assets/convenio-florida.jpeg';
+import preescolar from '@/assets/fotos/curso-transicion.webp';
+import primaria from '@/assets/fotos/curso-quinto.webp';
+import bachillerato from '@/assets/fotos/curso-noveno.webp';
+import festival from '@/assets/fotos/banda-marcial.webp';
+import convenio from '@/assets/convenio-florida.webp';
 import premio from '@/assets/premio-excelencia.webp';
-import realidadVirtual from '@/assets/fotos/realidad-virtual.jpg';
-import piscina from '@/assets/fotos/piscina-instructor.jpg';
-import preicfes from '@/assets/fotos/preicfes-sala.jpg';
-import cohetes from '@/assets/fotos/cohetes-apolo-50.jpg';
-import kaku from '@/assets/fotos/michio-kaku.jpg';
-import sede from '@/assets/fotos/sede-aerea.jpg';
+import realidadVirtual from '@/assets/fotos/realidad-virtual.webp';
+import piscina from '@/assets/fotos/piscina-instructor.webp';
+import preicfes from '@/assets/fotos/preicfes-2026.webp';
+import robotica from '@/assets/fotos/robotica.webp';
+import inc1 from '@/assets/fotos/inclusion-1.webp';
+import inc2 from '@/assets/fotos/inclusion-2.webp';
+import inc3 from '@/assets/fotos/inclusion-3.webp';
+import inc4 from '@/assets/fotos/inclusion-4.webp';
+import inc5 from '@/assets/fotos/inclusion-5.webp';
+import cohetes from '@/assets/fotos/cohetes-apolo-50.webp';
+import kaku from '@/assets/fotos/michio-kaku.webp';
+import sede from '@/assets/fotos/sede-aerea.webp';
 
 const base = import.meta.env.BASE_URL;
 const photos = { preescolar, primaria, bachillerato };
+const LEVEL_ALT = { preescolar: 'Curso de Transición 2026 con su profesora', primaria: 'Curso de Quinto 2026', bachillerato: 'Curso de Noveno 2026 con su directora de grupo' };
+const OBJS = ['ciencia', 'tecnologia', 'humanidades', 'ingenieria', 'artes', 'matematicas', 'inclusion'] as const;
+const INC = [
+  { src: inc1, alt: 'Profesora jugando con niños y pelotas de colores en el patio' },
+  { src: inc2, alt: 'Niño concentrado escribiendo en su pupitre' },
+  { src: inc3, alt: 'Niño trabajando con un ábaco de colores' },
+  { src: inc4, alt: 'Niños construyendo con bloques de madera' },
+  { src: inc5, alt: 'Profesora acompañando a un niño en una actividad' },
+];
 const wa = waLink();
 const waCosts = waLink('Hola, quiero conocer los valores de matrícula y pensión 2027 en el Liceo Lunita de Chía.');
 const waVisit = waLink('Hola, quiero agendar una visita al Liceo Lunita de Chía para Matrículas 2027.');
@@ -84,10 +100,7 @@ const V_PATH = curve(V_PTS, true);
     <!-- ================================================================ HERO -->
     <section class="hero" id="inicio" aria-labelledby="hero-title" data-hero data-guide="hola|¡Hola! Soy Lunita. Te muestro el colegio">
       <div class="shapes" aria-hidden="true">
-        <span class="shape s-moon"><svg viewBox="0 0 200 200"><path d="M126 18A84 84 0 1 0 184 140A68 68 0 0 1 126 18Z" transform="translate(0 10)" fill="#e5a400" /><path d="M126 18A84 84 0 1 0 184 140A68 68 0 0 1 126 18Z" fill="#ffc800" /><circle cx="66" cy="70" r="10" fill="#fff" opacity=".35" /></svg></span>
-        <span class="shape s-planet"><svg viewBox="0 0 200 200"><circle cx="100" cy="110" r="62" fill="#1899d6" /><circle cx="100" cy="100" r="62" fill="#1cb0f6" /><circle cx="78" cy="80" r="12" fill="#fff" opacity=".35" /><ellipse cx="100" cy="104" rx="96" ry="26" fill="none" stroke="#1899d6" stroke-width="12" transform="rotate(-16 100 104)" /></svg></span>
-        <span class="shape s-rombo"><svg viewBox="0 0 200 200"><path d="M100 22 L188 110 L100 198 L12 110 Z" fill="#e08600" /><path d="M100 12 L188 100 L100 188 L12 100 Z" fill="#ff9600" /><path d="M100 58 L142 100 L100 142 L58 100 Z" fill="#fff" opacity=".9" /><path d="M100 84 L116 100 L100 116 L84 100 Z" fill="#ff9600" /></svg></span>
-        <span class="shape s-sun"><svg viewBox="0 0 200 200"><path d="M100 12 L117 36 L144 24 L148 53 L177 56 L166 84 L190 100 L166 116 L177 144 L148 147 L144 176 L117 164 L100 188 L83 164 L56 176 L52 147 L23 144 L34 116 L10 100 L34 84 L23 56 L52 53 L56 24 L83 36 Z" fill="#ce82ff" /><circle cx="100" cy="100" r="36" fill="#fff" opacity=".9" /></svg></span>
+        {OBJS.map((k, i) => <span class={`shape o${i}`} style={`--i:${i}`}><SObj kind={k} /></span>)}
       </div>
 
       <div class="wrap hero-grid">
@@ -140,7 +153,7 @@ const V_PATH = curve(V_PTS, true);
                 <span data-sound-label>Activar sonido</span>
               </button>
             </div>
-            <figcaption class="sr-only">Video de 29 segundos con música original: Matrículas abiertas del 1 al 17 de diciembre de 2026. Contacto por WhatsApp 313 432 0295 o al (601) 884 9592.</figcaption>
+            <figcaption class="sr-only">Video de 33 segundos con música original: Matrículas abiertas del 1 al 17 de diciembre de 2026. Contacto por WhatsApp 313 432 0295 y matrícula en línea por SIGA.</figcaption>
           </figure>
         </div>
       </div>
@@ -218,9 +231,9 @@ const V_PATH = curve(V_PTS, true);
           {LEVELS.map((l) => (
             <article class={`level card t-${l.theme}`}>
               <div class="level-img">
-                <Image src={photos[l.photo]} alt={`Estudiantes de ${l.name} del Liceo Lunita de Chía`} widths={[340, 520, 720]} sizes="(min-width: 1024px) 350px, (min-width: 720px) 44vw, 84vw" loading="lazy" />
+                <Image src={photos[l.photo]} alt={LEVEL_ALT[l.photo]} widths={[340, 520, 720]} sizes="(min-width: 1024px) 350px, (min-width: 720px) 44vw, 84vw" loading="lazy" />
+                <span class="ph-tag">{l.grades}</span>
               </div>
-              <span class="chip">{l.grades}</span>
               <h3>{l.name}</h3>
               <p>{l.text}</p>
             </article>
@@ -257,6 +270,21 @@ const V_PATH = curve(V_PTS, true);
             <p class="tile-text" id="stheami-text" role="tabpanel" aria-live="polite"><strong>{STHEAMI[0].name}:</strong> {STHEAMI[0].text}</p>
           </article>
 
+          <article class="card b-inc" data-guide="hola|¡Aquí cabemos todos!">
+            <div class="inc-copy">
+              <span class="chip">Inclusión y bienestar</span>
+              <h3>Una escuela para todos</h3>
+              <p class="muted">Un equipo interdisciplinar acompaña a cada estudiante, a su ritmo y con cariño:</p>
+              <ul class="pills">
+                <li>Psicología</li><li>Fonoaudiología</li><li>Terapias de lenguaje</li><li>Terapias físicas</li><li>Procesos de inclusión</li><li>Rutas de convivencia</li>
+              </ul>
+            </div>
+            <div class="inc-grid">
+              {INC.map((p, i) => <div class={`inc i${i}`} data-reveal="pop" style={`--d:${i}`}><Image src={p.src} alt={p.alt} widths={[240, 400, 600]} sizes="(min-width: 1000px) 300px, 46vw" loading="lazy" /></div>)}
+              <span class="inc-heart" aria-hidden="true"><SObj kind="inclusion" /></span>
+            </div>
+          </article>
+
           <article class="card b-ill s3 t-purple" data-guide="espacio|¡Tecnología del futuro, hoy!">
             <div class="ph-box"><Image src={realidadVirtual} alt="Estudiante con un visor de realidad virtual en el laboratorio de tecnología del colegio" widths={[360, 540, 720, 1080]} sizes="(min-width: 1000px) 560px, (min-width: 640px) 46vw, 90vw" loading="lazy" style="object-position:30% 45%" /><span class="ph-tag"><Icon name="sparkle" /> Laboratorio de tecnología</span></div>
             <span class="chip">Tecnología</span>
@@ -279,23 +307,21 @@ const V_PATH = curve(V_PTS, true);
           </article>
 
           <article class="card b-ill s2 t-green" data-guide="estudio|¡Listos para el ICFES!">
-            <div class="ph-box"><Image src={preicfes} alt="Estudiantes de bachillerato practicando en la sala de computadores durante el PREICFES" widths={[360, 540, 720]} sizes="(min-width: 1000px) 370px, (min-width: 640px) 46vw, 90vw" loading="lazy" style="object-position:50% 60%" /><span class="ph-tag"><Icon name="book" /> Preparación Saber 11</span></div>
+            <div class="ph-box"><Image src={preicfes} alt="Estudiantes en la sala de computadores durante el PREICFES" widths={[360, 540, 720]} sizes="(min-width: 1000px) 370px, (min-width: 640px) 46vw, 90vw" loading="lazy" style="object-position:50% 60%" /><span class="ph-tag"><Icon name="book" /> Preparación Saber 11</span></div>
             <span class="chip">Bachillerato</span>
             <h3>PREICFES con Instruimos</h3>
             <p class="muted">Entrenamiento para las pruebas Saber 11 con Instruimos, junto con la Universidad Nacional.</p>
           </article>
 
-          <article class="card b-care s2 t-green">
-            <Sticker name="heart" size={64} />
-            <h3>Bienestar e inclusión</h3>
-            <p class="muted">Equipo interdisciplinar que acompaña a cada estudiante:</p>
-            <ul class="pills">
-              <li>Psicología</li><li>Fonoaudiología</li><li>Terapias de lenguaje</li><li>Terapias físicas</li><li>Procesos de inclusión</li><li>Rutas de convivencia</li>
-            </ul>
+          <article class="card b-ill b-robot s2 t-purple">
+            <div class="ph-box"><Image src={robotica} alt="Estudiantes armando un circuito con un kit de robótica en el aula STHEAMI" widths={[360, 540, 720]} sizes="(min-width: 1000px) 370px, 90vw" loading="lazy" style="object-position:50% 50%" /><span class="ph-tag"><Icon name="laptop" /> LunaBotics</span></div>
+            <span class="chip">Robótica</span>
+            <h3>Robótica LunaBotics</h3>
+            <p class="muted">Construyen y programan sus robots. Primer puesto regional en FIRST LEGO League Cundinamarca 2023.</p>
           </article>
 
           <article class="card b-photo b-band" data-guide="musica|¡Suena nuestra banda marcial!">
-            <div class="b-img"><Image src={festival} alt="Integrantes de la Banda Marcial del Liceo Lunita de Chía en el Festival Internacional de Bandas" widths={[480, 720]} sizes="(min-width: 1024px) 560px, 92vw" loading="lazy" /></div>
+            <div class="b-img"><Image src={festival} alt="Banda Marcial del Liceo Lunita de Chía con sus trajes, en una presentación nocturna" widths={[480, 720]} sizes="(min-width: 1024px) 560px, 92vw" loading="lazy" /></div>
             <div class="b-body">
               <span class="chip t-pink">Arte y cultura</span>
               <h3>Banda marcial y Festival Internacional</h3>
@@ -387,40 +413,36 @@ const V_PATH = curve(V_PTS, true);
       <div class="wrap">
         <div class="section-head center">
           <p class="kicker"><span class="dot"></span>Costos</p>
-          <h2>Valores de referencia {COSTS.year}</h2>
-          <p>Publicados por el colegio para el año {COSTS.year}. <strong>Los valores de 2027 se confirman al momento de la matrícula.</strong></p>
+          <h2>Valores {COSTS.year}, <span class="hl">claros y sin sorpresas</span></h2>
+          <p>Publicados por el colegio en SIGA. Paga a tiempo y ahorra.</p>
         </div>
 
+        <ul class="saves">
+          <li data-early={COSTS.earlyUntil}><b>5 %</b> en la matrícula, pagando antes del 17 de diciembre de 2026</li>
+          <li><b>10 %</b> en pensiones, pagando el año completo</li>
+          <li><b>10 %</b> en otros costos, pagando de contado</li>
+        </ul>
+
         <div class="costs">
-          <article class="card cost t-yellow">
-            <Sticker name="file" size={56} />
-            <h3>Formulario de inscripción</h3>
-            <p class="big">{cop(COSTS.form)}</p>
-            <p class="muted small">Pago único al inscribirse.</p>
-          </article>
-          <article class="card cost t-sky">
-            <Sticker name="calendar" size={56} />
-            <h3>Matrícula anual</h3>
-            <dl class="rows">
-              {COSTS.enrollment.map((r) => <div><dt>{r.level}</dt><dd>{cop(r.value)}</dd></div>)}
-            </dl>
-          </article>
-          <article class="card cost t-green">
-            <Sticker name="report" size={56} />
-            <h3>Pensión mensual</h3>
-            <dl class="rows">
-              {COSTS.tuition.map((r) => <div><dt>{r.level}<small>{r.grades}</small></dt><dd>{cop(r.value)}</dd></div>)}
-            </dl>
-          </article>
-          <article class="card cost t-purple">
-            <Sticker name="sparkle" size={56} />
-            <h3>Otros costos anuales</h3>
-            <p class="big">{cop(COSTS.other)}</p>
-            <p class="muted small">Valores pendientes por definir: {COSTS.pending}.</p>
-          </article>
+          {COSTS.levels.map((l) => (
+            <article class={`card cost t-${l.theme}`}>
+              <h3>{l.name}</h3>
+              <p class="c-k">Pensión mensual</p>
+              <p class="big">{cop(l.tuition)}</p>
+              <p class="muted small">10 meses · año completo: <strong>{cop(l.year)}</strong></p>
+              <dl class="rows">
+                <div data-early={COSTS.earlyUntil}><dt>Matrícula<small>{COSTS.earlyLabel}</small></dt><dd class="deal">{cop(l.early)}</dd></div>
+                <div><dt>Matrícula<small>valor pleno</small></dt><dd>{cop(l.enroll)}</dd></div>
+              </dl>
+            </article>
+          ))}
         </div>
-        <p class="note"><Icon name="help" /> Valores {COSTS.year} en pesos colombianos, como referencia. Confirma los valores 2027 con secretaría.</p>
-        <p class="center-cta"><a class="btn green" href={waCosts} target="_blank" rel="noopener" data-track="whatsapp" data-where="costos"><Icon name="whatsapp" /> Preguntar valores 2027</a></p>
+        <div class="costs-extra">
+          <div class="card cx t-yellow"><Sticker name="file" size={52} /><div><h3>Formulario de inscripción</h3><p><strong>{cop(COSTS.formNew)}</strong> estudiantes nuevos · <strong>{cop(COSTS.formOld)}</strong> antiguos</p></div></div>
+          <div class="card cx t-pink2"><Sticker name="calendar" size={52} /><div><h3>Otros costos del año</h3><p><strong>{cop(COSTS.otherCash)}</strong> de contado · <strong>{cop(COSTS.otherInstallments)}</strong> en cuotas</p><p class="muted small">{COSTS.otherItems}</p></div></div>
+        </div>
+        <p class="note"><Icon name="help" /> Valores {COSTS.year} en pesos colombianos. La pensión se paga hasta el día 5 de cada mes; después tiene recargo.</p>
+        <p class="center-cta"><a class="btn green" href={waCosts} target="_blank" rel="noopener" data-track="whatsapp" data-where="costos"><Icon name="whatsapp" /> Resolver dudas de costos</a> <a class="btn blue" href={`${SITE.siga}#costos`} target="_blank" rel="noopener" data-track="siga" data-where="costos">Ver en SIGA <Icon name="arrow-up-right" /></a></p>
       </div>
     </section>
 
@@ -429,13 +451,13 @@ const V_PATH = curve(V_PTS, true);
       <div class="wrap">
         <div class="section-head center">
           <p class="kicker"><span class="dot"></span>Proceso de matrícula</p>
-          <h2>Matricúlate en <span class="hl">4 pasos</span></h2>
+          <h2>Matricúlate en <span class="hl">5 pasos</span></h2>
           <p>Del {ENROLLMENT.dates}, en línea por la plataforma SIGA. {ENROLLMENT.hours}</p>
         </div>
         <div class="process">
           <ol class="steps">
             {ADMISSION_STEPS.map((s, i) => (
-              <li class={`stepcard t-${['yellow', 'sky', 'green', 'purple'][i]}`}>
+              <li class={`stepcard t-${['yellow', 'sky', 'green', 'purple', 'orange'][i]}`}>
                 <span class="num" aria-hidden="true">{i + 1}</span>
                 <div><h3>{s.title}</h3><p>{s.text}</p></div>
               </li>
@@ -447,7 +469,7 @@ const V_PATH = curve(V_PTS, true);
 
           <div class="card checklist" data-checklist>
             <div class="check-head">
-              <h3>Requisitos (11 documentos)</h3>
+              <h3>Documentos que vas a subir</h3>
               <p class="muted small" aria-live="polite"><span data-done>0</span> de {ADMISSION_DOCS.length} listos</p>
               <div class="bar" aria-hidden="true"><i data-bar></i></div>
             </div>
@@ -456,7 +478,7 @@ const V_PATH = curve(V_PTS, true);
                 <li><label><input type="checkbox" data-doc={i} /><span class="box" aria-hidden="true"><Icon name="check" /></span><span>{d}</span></label></li>
               ))}
             </ul>
-            <p class="muted small">Lista orientativa: confirma requisitos vigentes con secretaría. No guardamos lo que marques.</p>
+            <p class="muted small">Fotos claras o PDF, máximo 5 MB cada uno. No guardamos lo que marques.</p>
           </div>
         </div>
       </div>
@@ -475,7 +497,6 @@ const V_PATH = curve(V_PTS, true);
           </figure>
           <ul class="contact-list">
             <li><a href={`tel:${SITE.phone}`} data-track="call" data-where="form"><Sticker name="phone" size={48} /> <span><small>Celular y WhatsApp</small>{SITE.phoneDisplay}</span></a></li>
-            <li><a href={`tel:${SITE.landline}`} data-track="call" data-where="form-fijo"><Sticker name="phone" size={48} class="t-green" /> <span><small>Teléfono fijo</small>{SITE.landlineDisplay}</span></a></li>
             <li><a href={`mailto:${SITE.email}`}><Sticker name="mail" size={48} /> <span><small>Correo</small>{SITE.email}</span></a></li>
           </ul>
         </div>
@@ -522,10 +543,10 @@ const V_PATH = curve(V_PTS, true);
         <div>
           <p class="kicker"><span class="dot"></span>Matrículas 2027 abiertas</p>
           <h2>Del 1 al 17 de diciembre de 2026, <span class="hl">te esperamos</span></h2>
-          <p class="lead-s">Matrículas para Jardín, Transición, Primaria y Bachillerato. Escríbenos y agenda tu visita.</p>
+          <p class="lead-s">Matrículas para Prejardín, Jardín, Transición, Primaria y Bachillerato. Escríbenos y agenda tu visita.</p>
           <div class="ctas">
             <a class="btn navy" href={waVisit} target="_blank" rel="noopener" data-track="whatsapp" data-where="final"><Icon name="whatsapp" /> Agendar por WhatsApp</a>
-            <a class="btn outline" href={`tel:${SITE.landline}`} data-track="call" data-where="final"><Icon name="phone" /> {SITE.landlineDisplay}</a>
+            <a class="btn outline" href={`tel:${SITE.phone}`} data-track="call" data-where="final"><Icon name="phone" /> {SITE.phoneDisplay}</a>
             <a class="btn blue" href={SITE.siga} target="_blank" rel="noopener" data-track="siga" data-where="final">Ir a matrícula en SIGA</a>
           </div>
         </div>
@@ -541,13 +562,12 @@ const V_PATH = curve(V_PTS, true);
       </div>
       <ul class="foot-links">
         <li><a href={`tel:${SITE.phone}`} data-track="call" data-where="footer">{SITE.phoneDisplay}</a></li>
-        <li><a href={`tel:${SITE.landline}`} data-track="call" data-where="footer">{SITE.landlineDisplay}</a></li>
         <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
         <li><a href={SITE.social.facebook} target="_blank" rel="noopener">Facebook</a> · <a href={SITE.social.instagram} target="_blank" rel="noopener">Instagram</a></li>
         <li><a href={SITE.url} target="_blank" rel="noopener">Sitio institucional</a></li>
       </ul>
     </div>
-    <p class="wrap muted small foot-note">Costos {COSTS.year} publicados por el colegio, solo como referencia. Video y música originales del Liceo Lunita de Chía.</p>
+    <p class="wrap muted small foot-note">Costos {COSTS.year} publicados por el colegio en SIGA. Video y música originales del Liceo Lunita de Chía.</p>
   </footer>
 
   <!-- Lunita guía: acompaña el recorrido y cambia de pose en cada sección -->
