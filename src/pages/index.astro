@@ -352,7 +352,7 @@ const V_PATH = curve(V_PTS, true);
           <div class="section-head">
             <p class="kicker"><span class="dot"></span>Viajes de promoción</p>
             <h2 id="viajes-title">Cada promoción vive <span class="hl">su propio viaje</span></h2>
-            <p>Al cerrar su etapa escolar, cada promoción tiene su viaje de promoción. Nuestros estudiantes ya han conocido <strong>Canadá, Europa, Londres, China y Cuba</strong>, entre otros destinos.</p>
+            <p>Al cerrar su etapa escolar, cada promoción tiene su viaje de promoción. Nuestros estudiantes ya han conocido <strong>Canadá, Europa, Reino Unido, China y la NASA</strong>, entre otros destinos.</p>
           </div>
         </div>
 
@@ -366,7 +366,7 @@ const V_PATH = curve(V_PTS, true);
             <svg class="twk k3" viewBox="0 0 20 20"><path d="M10 0l2.5 7.5L20 10l-7.5 2.5L10 20l-2.5-7.5L0 10l7.5-2.5z" fill="#1cb0f6" /></svg>
           </div>
           {[{ id: 'h', pts: H_PTS, d: H_PATH, vb: '0 0 1210 420', cls: 'route-h' }, { id: 'v', pts: V_PTS, d: V_PATH, vb: '0 0 360 740', cls: 'route-v' }].map((r) => (
-            <svg class={`route-svg ${r.cls}`} viewBox={r.vb} role="img" aria-label="Recorrido: Chía, Canadá, Europa, Londres, China y Cuba">
+            <svg class={`route-svg ${r.cls}`} viewBox={r.vb} role="img" aria-label="Recorrido: Chía, Canadá, Europa, Reino Unido, China y NASA">
               <defs>
                 <mask id={`m-${r.id}`} maskUnits="userSpaceOnUse"><path class="route-reveal" d={r.d} pathLength="1" /></mask>
               </defs>
@@ -385,7 +385,7 @@ const V_PATH = curve(V_PTS, true);
                       ) : (
                         <path d="M18-30 -16-18l11 4 3 11 6-8 7 6z" fill="#fff" transform="translate(0 -4)" />
                       )}
-                      <text y="32" text-anchor="middle" fill={s.color === 'yellow' ? '#0f1747' : '#fff'}>{s.name}</text>
+                      <text y={s.name.includes(' ') ? 15 : 32} style={s.name.includes(' ') ? 'font-size:20px' : undefined} text-anchor="middle" fill={s.color === 'yellow' ? '#0f1747' : '#fff'}>{s.name.split(' ').map((w, k) => <tspan x="0" dy={k ? 19 : 0}>{w}</tspan>)}</text>
                     </g>
                   </g>
                 );
@@ -402,7 +402,7 @@ const V_PATH = curve(V_PTS, true);
 
         <div class="also">
           <span class="also-label">También:</span>
-          <span class="chip t-blue"><Icon name="rocket" /> Docentes y estudiantes en la NASA · Florida, 2018</span>
+          <span class="chip t-blue"><Icon name="rocket" /> 18 estudiantes en la NASA · Florida, 2016</span>
           <span class="chip t-purple"><Icon name="music" /> Banda marcial en Honduras</span>
         </div>
       </div>
