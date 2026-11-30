@@ -59,9 +59,9 @@ const DEST = [
   { t: "Chía", c: C.yellow, d: C.yellowD, fg: C.navy },
   { t: "Canadá", c: C.red, d: C.redD, fg: C.white },
   { t: "Europa", c: C.blue, d: C.blueD, fg: C.white },
-  { t: "Londres", c: C.purple, d: C.purpleD, fg: C.white },
+  { t: "Reino Unido", c: C.purple, d: C.purpleD, fg: C.white },
   { t: "China", c: C.orange, d: C.orangeD, fg: C.white },
-  { t: "Cuba", c: C.green, d: C.greenD, fg: C.white },
+  { t: "NASA", c: C.green, d: C.greenD, fg: C.white },
 ];
 const PIN_STEP = 16; // cuadros entre destino y destino
 const TRAVEL_GO = SCENES.travel.from + 10;

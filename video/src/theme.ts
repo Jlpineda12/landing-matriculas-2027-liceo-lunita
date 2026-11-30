@@ -77,7 +77,7 @@ export const STHEAMI = [
 /** Datos reales (src/data/site.ts del sitio principal). */
 export const DATA = {
   whatsapp: "313 432 0295",
-  destinations: ["Canadá", "Europa", "Londres", "China", "Cuba"],
+  destinations: ["Canadá", "Europa", "Reino Unido", "China", "NASA"],
   stats: [
     { value: 180, suffix: "+", label: "bachilleres graduados" },
     { value: 12, suffix: "", label: "promociones" },
