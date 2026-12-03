@@ -39,7 +39,6 @@ $$('[data-count]').forEach((el) => cio.observe(el));
 const rot = $('[data-rot]');
 if (rot && !reduce) {
   const words = $$('.word', rot);
-  const heroLuni = $('.hero-luni');
   let w = 0, cycles = 0;
   const fit = () => { rot.style.width = `${words[w].offsetWidth}px`; };
   fit(); document.fonts?.ready.then(fit); addEventListener('resize', fit);
@@ -47,7 +46,7 @@ if (rot && !reduce) {
     if (document.hidden) return;
     const old = words[w]; old.classList.remove('on'); old.classList.add('out'); setTimeout(() => old.classList.remove('out'), 500);
     w = (w + 1) % words.length;
-    words[w].classList.add('on'); fit(); lunApi(heroLuni)?.tap();
+    words[w].classList.add('on'); fit();
     if (w === 0 && ++cycles >= 2) clearInterval(timer);
   }, 2600);
 }

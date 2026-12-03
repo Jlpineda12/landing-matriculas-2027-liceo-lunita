@@ -2,7 +2,7 @@
 /**
  * Landing de pauta — Matrículas 2027, Liceo Lunita de Chía.
  * Una sola página enfocada en conversión: WhatsApp (mensaje prellenado), llamada y matrícula en SIGA.
- * Lunita es la protagonista: entra en el hero, guía el recorrido cambiando de pose por sección y celebra al final.
+ * Lunita es la protagonista: guía el recorrido cambiando de pose por sección y celebra al final.
  */
 import { Image } from 'astro:assets';
 import Base from '@/layouts/Base.astro';
@@ -130,10 +130,6 @@ const V_PATH = curve(V_PTS, true);
         </div>
 
         <div class="hero-media">
-          <div class="luni-hero" aria-hidden="false">
-            <span class="glow" aria-hidden="true"></span>
-            <Lunita size={230} pose="hola" intro class="hero-luni" label="Lunita, la mascota del Liceo Lunita de Chía, saluda" />
-          </div>
           <figure class="vcard" data-video>
             <video
               muted loop playsinline preload="none" width="1280" height="720"
