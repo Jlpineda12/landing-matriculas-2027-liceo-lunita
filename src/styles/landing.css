@@ -28,12 +28,6 @@
   padding: calc(var(--header-h) + clamp(2.6rem, 5vw, 4.5rem)) 0 clamp(3.5rem, 7vw, 6rem) !important; }
 .hero::before { /* órbitas lunares */ content: ''; position: absolute; z-index: -2; left: 72%; top: 52%; width: 1500px; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
   background: repeating-radial-gradient(circle, transparent 0 128px, rgb(15 23 71 / 0.07) 129px 130px, transparent 131px 190px); pointer-events: none; }
-.shapes { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.shape { position: absolute; display: block; }
-.shape svg { width: 100%; height: auto; overflow: visible; animation: float 7s ease-in-out infinite; }
-.js .shape { animation: pop 0.9s var(--spring) both; animation-delay: calc(var(--i, 0) * 90ms + 150ms); }
-@keyframes float { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-12px) rotate(4deg); } }
-@keyframes pop { from { transform: scale(0) rotate(-30deg); } }
 
 .hero-grid { display: grid; gap: clamp(2rem, 4vw, 3.5rem); align-items: center; }
 @media (min-width: 980px) { .hero-grid { grid-template-columns: 0.92fr 1.08fr; } }
@@ -336,7 +330,7 @@ details[open] .plus::after { rotate: 0deg; }
 
 /* Movimiento reducido */
 @media (prefers-reduced-motion: reduce) {
-  .js .shape, .shape svg, .pulse, .js .hero-title .t1, .js .hero-title .t2, .js .hero-title .rot, .js .hero .lead, .js .hero .ctas, .js .hero .trust { animation: none !important; }
+  .pulse, .js .hero-title .t1, .js .hero-title .t2, .js .hero-title .rot, .js .hero .lead, .js .hero .ctas, .js .hero .trust { animation: none !important; }
   .js .stairs .step, .js .stairs .step-flag, .js .route .stamp-in { transform: none; opacity: 1; transition: none; }
   .js .route .route-reveal { stroke-dashoffset: 0; transition: none; }
 }
@@ -444,28 +438,6 @@ a.press-item:hover { transform: translateY(-3px); border-color: var(--sky); }
 
 .b-ill > h3.b-ill-h, .bento .card.b-ill h3 { margin-inline: 0.6rem; }
 @media (min-width: 640px) and (max-width: 999px) { .b-robot .ph-box { aspect-ratio: 16 / 7; } }
-/* Objetos STHEAMI del hero */
-.shape.o0 { left: 1.2%; top: 15%; width: 88px; rotate: -8deg; }
-.shape.o1 { left: 54%; top: 14%; width: clamp(80px, 7.5vw, 112px); rotate: -4deg; }
-.shape.o2 { left: 1%; top: 60%; width: 92px; rotate: 6deg; }
-.shape.o3 { right: 1.2%; top: 17%; width: 96px; rotate: 6deg; }
-.shape.o4 { left: 44%; bottom: 9%; width: clamp(70px, 6.5vw, 100px); rotate: -6deg; }
-.shape.o5 { right: 3%; bottom: 11%; width: clamp(80px, 7vw, 110px); rotate: 5deg; }
-.shape.o6 { left: 65%; top: 12%; width: clamp(60px, 5vw, 80px); rotate: 8deg; }
-.shape:nth-child(even) svg { animation-delay: -3s; } .shape:nth-child(3n) svg { animation-delay: -5s; }
-@media (max-width: 1399px) { .shape.o0, .shape.o2, .shape.o3 { display: none; } }
-@media (max-width: 979px) {
-  .shape.o0 { display: block; left: auto; right: 4%; top: 92px; width: clamp(58px, 10vw, 84px); }
-  .shape.o1 { display: block; left: 4%; top: 100px; width: 76px; }
-  .shape.o6 { display: none; }
-  .shape.o4 { left: 4%; bottom: 15%; width: 80px; }
-  .shape.o5 { right: 4%; bottom: 15%; width: 80px; }
-}
-@media (max-width: 640px) {
-  .shape.o1 { display: none; }
-  .shape.o4 { left: auto; right: 22%; bottom: 10.2%; width: 44px; }
-  .shape.o5 { right: 4%; bottom: 7.4%; width: 54px; }
-}
 /* Inclusión: collage */
 .b-inc { --l: #ffe3e3; --ct: #b00020; display: grid; gap: clamp(1.2rem, 3vw, 2rem); align-items: center; padding: clamp(1.2rem, 3vw, 2rem); }
 @media (min-width: 900px) { .b-inc { grid-template-columns: 0.8fr 1.2fr; } }

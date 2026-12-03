@@ -38,7 +38,6 @@ import sede from '@/assets/fotos/sede-aerea.webp';
 const base = import.meta.env.BASE_URL;
 const photos = { preescolar, primaria, bachillerato };
 const LEVEL_ALT = { preescolar: 'Curso de Transición 2026 con su profesora', primaria: 'Curso de Quinto 2026', bachillerato: 'Curso de Noveno 2026 con su directora de grupo' };
-const OBJS = ['ciencia', 'tecnologia', 'humanidades', 'ingenieria', 'artes', 'matematicas', 'inclusion'] as const;
 const INC = [
   { src: inc1, alt: 'Profesora jugando con niños y pelotas de colores en el patio' },
   { src: inc2, alt: 'Niño concentrado escribiendo en su pupitre' },
@@ -99,9 +98,6 @@ const V_PATH = curve(V_PTS, true);
   <main id="contenido">
     <!-- ================================================================ HERO -->
     <section class="hero" id="inicio" aria-labelledby="hero-title" data-hero data-guide="hola|¡Hola! Soy Lunita. Te muestro el colegio">
-      <div class="shapes" aria-hidden="true">
-        {OBJS.map((k, i) => <span class={`shape o${i}`} style={`--i:${i}`}><SObj kind={k} /></span>)}
-      </div>
 
       <div class="wrap hero-grid">
         <div class="hero-copy">
