@@ -116,11 +116,11 @@ export const ADMISSION_DOCS = [
 ];
 
 export const FAQ = [
-  { q: '¿Qué niveles ofrece el Liceo Lunita de Chía?', a: 'De Jardín a Bachillerato: Preescolar (Prejardín, Jardín y Transición), Primaria (primero a quinto) y Bachillerato (sexto a once), con el modelo pedagógico STHEAMI.' },
+  { q: '¿Qué niveles ofrece el Liceo Lunita de Chía?', a: 'De Jardín a Bachillerato: Preescolar (Prejardín, Jardín y Transición), Primaria (primero a quinto) y Bachillerato (sexto a once), con el enfoque pedagógico STHEAMI.' },
   { q: '¿Cuándo son las matrículas 2027?', a: 'Del 1 al 17 de diciembre de 2026. El proceso se realiza en línea en la plataforma SIGA y atendemos en jornada continua de 8:00 a. m. a 3:00 p. m.' },
   { q: '¿Cuánto cuestan la matrícula y la pensión?', a: 'En 2027 la matrícula es de $745.000 (Prejardín a Transición), $790.000 (primero a cuarto) y $830.000 (quinto a undécimo), con 5 % de descuento pagando antes del 17 de diciembre de 2026. La pensión mensual va de $440.000 a $550.000 según el grado (10 meses), con 10 % de descuento al pagar el año completo. El formulario de inscripción cuesta $125.000 para estudiantes nuevos y $100.000 para antiguos.' },
   { q: '¿Cuál es el horario de clases?', a: 'La jornada de clases es de 6:45 a. m. a 3:00 p. m.' },
-  { q: '¿Qué es el modelo STHEAMI?', a: 'Es nuestro modelo pedagógico propio: integra Ciencia, Tecnología, Humanidades, Ingeniería, Artes, Matemáticas e Inclusión en proyectos interdisciplinarios, junto con la heutagogía, en la que el estudiante gestiona su propio aprendizaje.' },
+  { q: '¿Qué es el enfoque STHEAMI?', a: 'Es nuestro enfoque pedagógico propio: integra Ciencia, Tecnología, Humanidades, Ingeniería, Artes, Matemáticas e Inclusión en proyectos interdisciplinarios, junto con la heutagogía, en la que el estudiante gestiona su propio aprendizaje.' },
   { q: '¿El colegio tiene convenios internacionales?', a: 'Sí. Tenemos convenio de bachillerato internacional con Florida Global University, además de intercambios culturales y viajes pedagógicos. Cada promoción vive su propio viaje de promoción, a destinos como Canadá, Europa, Reino Unido, China y la NASA.' },
   { q: '¿El colegio tiene banda marcial?', a: 'Sí. La Banda Marcial del Liceo Lunita de Chía participa en festivales nacionales e internacionales, y desde 2023 el colegio organiza el Festival Internacional de Bandas Marciales "Ciudad de la Luna".' },
   { q: '¿Cómo apoyan el bienestar de los estudiantes?', a: 'Con un equipo interdisciplinar de psicología, fonoaudiología, terapias de lenguaje, terapias físicas y acompañamiento a procesos de inclusión, además de rutas de atención para la convivencia escolar.' },
