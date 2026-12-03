@@ -46,7 +46,7 @@ const INC = [
   { src: inc5, alt: 'Profesora acompañando a un niño en una actividad' },
 ];
 const wa = waLink();
-const waCosts = waLink('Hola, quiero conocer los valores de matrícula y pensión 2027 en el Liceo Lunita de Chía.');
+const waCosts = waLink('Hola, quiero conocer los costos de matrícula y pensión 2027 en el Liceo Lunita de Chía.');
 const waVisit = waLink('Hola, quiero agendar una visita al Liceo Lunita de Chía para Matrículas 2027.');
 
 const WORDS = [
@@ -401,11 +401,11 @@ const V_PATH = curve(V_PTS, true);
     </section>
 
     <!-- ================================================================ COSTOS -->
-    <section class="section bg-cloud" id="costos" data-guide="admisiones|Valores claros, sin sorpresas">
+    <section class="section bg-cloud" id="costos" data-guide="admisiones|Costos claros, sin sorpresas">
       <div class="wrap">
         <div class="section-head center">
-          <p class="kicker"><span class="dot"></span>Costos</p>
-          <h2>Valores {COSTS.year}, <span class="hl">claros y sin sorpresas</span></h2>
+          <p class="kicker"><span class="dot"></span>Inversión {COSTS.year}</p>
+          <h2>Costos {COSTS.year}, <span class="hl">claros y sin sorpresas</span></h2>
           <p>Publicados por el colegio en SIGA. Paga a tiempo y ahorra.</p>
         </div>
 
@@ -419,12 +419,12 @@ const V_PATH = curve(V_PTS, true);
           {COSTS.levels.map((l) => (
             <article class={`card cost t-${l.theme}`}>
               <h3>{l.name}</h3>
-              <p class="c-k">Pensión mensual</p>
+              <p class="c-k">Pensión mensual · 10 meses</p>
               <p class="big">{cop(l.tuition)}</p>
-              <p class="muted small">10 meses · año completo: <strong>{cop(l.year)}</strong></p>
               <dl class="rows">
-                <div data-early={COSTS.earlyUntil}><dt>Matrícula<small>{COSTS.earlyLabel}</small></dt><dd class="deal">{cop(l.early)}</dd></div>
-                <div><dt>Matrícula<small>valor pleno</small></dt><dd>{cop(l.enroll)}</dd></div>
+                <div><dt>Matrícula<small>sin descuento</small></dt><dd>{cop(l.enroll)}</dd></div>
+                <div data-early={COSTS.earlyUntil}><dt>Matrícula<small>5&nbsp;% menos, {COSTS.earlyLabel}</small></dt><dd class="deal">{cop(l.early)}</dd></div>
+                <div><dt>Pensión del año<small>10&nbsp;% menos, pagando el año completo</small></dt><dd class="deal">{cop(l.year)}</dd></div>
               </dl>
             </article>
           ))}
@@ -433,7 +433,7 @@ const V_PATH = curve(V_PTS, true);
           <div class="card cx t-yellow"><Sticker name="file" size={52} /><div><h3>Formulario de inscripción</h3><p><strong>{cop(COSTS.formNew)}</strong> estudiantes nuevos · <strong>{cop(COSTS.formOld)}</strong> antiguos</p></div></div>
           <div class="card cx t-pink2"><Sticker name="calendar" size={52} /><div><h3>Otros costos del año</h3><p><strong>{cop(COSTS.otherCash)}</strong> de contado · <strong>{cop(COSTS.otherInstallments)}</strong> en cuotas</p><p class="muted small">{COSTS.otherItems}</p></div></div>
         </div>
-        <p class="note"><Icon name="help" /> Valores {COSTS.year} en pesos colombianos. La pensión se paga hasta el día 5 de cada mes; después tiene recargo.</p>
+        <p class="note"><Icon name="help" /> Costos {COSTS.year} en pesos colombianos. La pensión se paga hasta el día 5 de cada mes; después tiene recargo.</p>
         <p class="center-cta"><a class="btn green" href={waCosts} target="_blank" rel="noopener" data-track="whatsapp" data-where="costos"><Icon name="whatsapp" /> Resolver dudas de costos</a> <a class="btn blue" href={`${SITE.siga}#costos`} target="_blank" rel="noopener" data-track="siga" data-where="costos">Ver en SIGA <Icon name="arrow-up-right" /></a></p>
       </div>
     </section>
