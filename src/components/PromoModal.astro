@@ -45,7 +45,7 @@ const OPTS = [
 </dialog>
 
 <style is:global>
-  .promo { border: 0; padding: 0; width: min(100% - 24px, 480px); max-height: min(92vh, 720px); overflow: visible; border-radius: 34px; background: #fff; color: var(--ink-2);
+  .promo { border: 0; padding: 0; width: min(100% - 24px, 480px); max-height: min(calc(100dvh - 24px), 720px); overflow-x: hidden; overflow-y: auto; border-radius: 34px; background: #fff; color: var(--ink-2);
     box-shadow: 0 10px 0 rgb(15 23 71 / 0.12), 0 40px 80px -20px rgb(15 23 71 / 0.45); }
   .promo::backdrop { background: rgb(15 23 71 / 0.45); backdrop-filter: blur(3px); }
   .promo[open] { animation: promo-in 0.55s cubic-bezier(.34, 1.56, .64, 1); }
@@ -76,6 +76,11 @@ const OPTS = [
     .promo[open] { animation-name: sheet-in; }
     .promo-top { border-radius: 30px 30px 0 0; height: 80px; }
     @keyframes sheet-in { from { transform: translateY(100%); } }
+  }
+  @media (max-height: 560px) {
+    .promo-top { height: 14px; } .promo-luni, .promo-burst { display: none; }
+    .promo-body { padding-top: 1.2rem; } .promo-p { margin-bottom: 0.6rem; } .promo-opts { margin-bottom: 0.6rem; }
+    .promo h2 { padding-inline: 2.6rem; }
   }
   @media (prefers-reduced-motion: reduce) { .promo[open], .promo[open]::backdrop { animation: none; } }
 </style>

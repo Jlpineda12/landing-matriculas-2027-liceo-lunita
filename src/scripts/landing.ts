@@ -163,7 +163,13 @@ function guideSay(pose: string, text: string) {
 }
 if (guide) {
   const hero = $('[data-hero]');
-  new IntersectionObserver(([e]) => guide.classList.toggle('show', !e.isIntersecting), { threshold: 0.15 }).observe(hero!);
+  // Se esconde en la portada y al final (el cierre tiene su propia Lunita), para no tapar el pie de página.
+  const seen = new Map<Element, boolean>();
+  const gio = new IntersectionObserver((es) => {
+    es.forEach((e) => seen.set(e.target, e.isIntersecting));
+    guide.classList.toggle('show', ![...seen.values()].some(Boolean));
+  }, { threshold: 0.15 });
+  [hero, $('.final'), $('.foot')].forEach((el) => el && gio.observe(el));
   const sections = $$('[data-guide]').filter((s) => !s.closest('[data-hero]'));
   const sio = new IntersectionObserver((es) => {
     const vis = es.filter((x) => x.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];

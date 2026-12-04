@@ -229,7 +229,8 @@
 
 /* ---------------------------------------------------------------- Proceso -- */
 .process { display: grid; gap: clamp(1.4rem, 3vw, 2.4rem); align-items: start; }
-@media (min-width: 960px) { .process { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 960px) { .process { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.process > *, .stepcard > div { min-width: 0; }
 .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
 .stepcard { display: flex; gap: 1rem; align-items: flex-start; padding: 1.1rem 1.2rem; border-radius: 24px; background: #fff; border: 2px solid var(--line); border-bottom-width: 5px; }
 .stepcard .num { flex: none; width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center; background: var(--c); color: #0f1747; font-weight: 900; font-size: 1.4rem; box-shadow: 0 4px 0 var(--cd); }
@@ -291,7 +292,7 @@ details[open] .plus::after { rotate: 0deg; }
 .block-sky .kicker { color: var(--sky-ink); }
 
 /* ---------------------------------------------------------------- Pie -- */
-.foot { background: var(--navy); color: rgb(255 255 255 / 0.85); padding: 2.6rem 0 6.5rem; --muted: rgb(255 255 255 / 0.72); }
+.foot { background: var(--navy); color: rgb(255 255 255 / 0.85); padding: 2.6rem 0 calc(6.5rem + env(safe-area-inset-bottom)); --muted: rgb(255 255 255 / 0.72); }
 .foot-grid { display: grid; gap: 1.4rem; }
 @media (min-width: 800px) { .foot-grid { grid-template-columns: 1fr auto; align-items: start; } .foot { padding-bottom: 2.6rem; } }
 .foot-brand { display: flex; align-items: center; gap: 0.7rem; font-weight: 900; color: #fff; font-size: 1.2rem; margin: 0 0 0.4rem; }
@@ -466,3 +467,32 @@ a.press-item:hover { transform: translateY(-3px); border-color: var(--sky); }
 .cx { display: flex; gap: 1rem; align-items: center; }
 .cx h3 { margin: 0 0 0.2rem; font-size: var(--step-1); } .cx p { margin: 0; }
 .center-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+
+/* ---------------------------------------------------------------- Responsive extremo -- */
+/* Celulares muy angostos (320–360 px): los botones pueden partir su texto en dos líneas */
+@media (max-width: 360px) {
+  .btn { white-space: normal; text-align: center; padding-inline: 1rem; letter-spacing: 0.03em; line-height: 1.2; }
+  .wrap { width: calc(100% - 24px); }
+}
+/* Celular en horizontal (poca altura): el video cabe en la pantalla y la guía no estorba */
+@media (max-height: 520px) and (orientation: landscape) and (max-width: 979px) {
+  main > section.hero { padding-top: calc(var(--header-h) + 1.4rem) !important; padding-bottom: 2.2rem !important; }
+  .hero { text-align: left !important; }
+  .hero-grid { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-areas: 'title media' 'lead media' 'ctas ctas' 'trust trust'; gap: 0.8rem 1.4rem; align-items: center; }
+  .hero-title { grid-area: title; font-size: clamp(1.5rem, 4.2vw, 2.2rem); }
+  .hero-title > span > span, .hero-title .rot, .hero .lead { margin-inline: 0 !important; }
+  .hero .lead { grid-area: lead; font-size: 0.92rem; margin: 0; }
+  .hero-media { grid-area: media; margin: 0 !important; max-width: none; }
+  .hero .ctas { grid-area: ctas; margin-top: 0.4rem !important; justify-content: flex-start !important; }
+  .hero .trust { grid-area: trust; justify-content: flex-start !important; margin-top: 0.4rem; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .guide { display: none; }
+  .mbar { padding: 5px; } .mb { min-height: 40px; }
+  .vchip span { display: none; }
+}
+/* Pantallas grandes: todo crece en proporción, en vez de quedar perdido en el centro */
+@media (min-width: 1800px) { body { zoom: 1.15; } }
+@media (min-width: 2200px) { body { zoom: 1.4; } }
+@media (min-width: 2800px) { body { zoom: 1.75; } }
+@media (min-width: 3400px) { body { zoom: 2.25; } }

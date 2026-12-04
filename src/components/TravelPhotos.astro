@@ -20,8 +20,8 @@ const PHOTOS = [
 ];
 ---
 
-<div class="album" aria-label="Fotos de viajes de promoción">
-  <ul class="album-track">
+<div class="album">
+  <ul class="album-track" aria-label="Fotos de viajes de promoción (desliza o usa las flechas)" tabindex="0">
     {PHOTOS.map((p, i) => (
       <li class="pol" style={`--r:${[-2.5, 2, -2, 2.5, -1.5][i]}deg;--tape:${p.tape};--d:${i}`} data-reveal="pop">
         <figure>
@@ -58,6 +58,7 @@ const PHOTOS = [
   .pol figcaption b { font-weight: 900; font-size: 1.08rem; color: var(--navy); letter-spacing: -0.01em; }
   .pol figcaption span { font-weight: 700; font-size: 0.86rem; color: var(--muted); }
   .album-hint { display: none; }
+  .album-track:focus-visible { outline: 3px solid var(--sky, #1cb0f6); outline-offset: 4px; border-radius: 12px; }
 
   @media (max-width: 999px) {
     .album-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 1.2rem; gap: 1.1rem;
